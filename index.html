@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Saíra Studio</title>
+  <title>Saíra Tech</title>
   <meta name="description" content="Sites, software sob medida, agentes de IA e perfil no Google para a sua empresa.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M3 25C3 13 12 7 21 9l-4 20z' fill='%2300A24A'/%3E%3Cpath d='M5 25c3-7 8-9 13-8l-3 10z' fill='%23FF7A00'/%3E%3Cpath d='M3 25l-3 7 8-4z' fill='%231A49E8'/%3E%3Ccircle cx='22' cy='11' r='7' fill='%2300BFC8'/%3E%3Cpath d='M28 9l6 2.5-6 2.5z' fill='%230A2A1C'/%3E%3Ccircle cx='23.5' cy='10' r='1.5' fill='%230A2A1C'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gabarito:wght@400..900&family=JetBrains+Mono:wght@400;700&display=swap">
@@ -15,7 +16,7 @@
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
-<div class="draft"><b>RASCUNHO</b> · nome, projetos e contatos são provisórios</div>
+<div class="draft"><b>RASCUNHO</b> · parte do portfólio e os contatos são provisórios</div>
 
 <header class="top">
   <div class="wrap">
@@ -28,7 +29,7 @@
         <path d="M28 9 L34 11.5 L28 14 Z" fill="var(--ink)"/>
         <circle cx="23.5" cy="10" r="1.5" fill="var(--ink)"/>
       </svg>
-      saíra
+      saíra<small>tech</small>
     </a>
     <nav class="nav" aria-label="Seções">
       <a href="#servicos">Serviços</a>
@@ -74,31 +75,24 @@
 
       <div class="svc" id="svc" data-on="ia">
         <div class="tabs" role="tablist" aria-label="Serviços">
-          <button class="tab t-ia" role="tab" id="tab-ia" aria-controls="p-ia" aria-selected="true" data-key="ia" data-title="WhatsApp · Auto Center Rota 9">
-            <span class="ic" aria-hidden="true">IA</span>
-            <b>Agentes de IA pra sua empresa</b>
-            <span class="d">Um assistente treinado no seu negócio, que responde cliente, agenda, consulta seus sistemas e chama uma pessoa quando precisa. <em>Pouca gente oferece.</em></span>
-            <span class="bar" aria-hidden="true"><i></i></span>
+          <button class="tab t-ia" role="tab" id="tab-ia" aria-controls="p-ia" aria-selected="true" data-key="ia" data-title="WhatsApp · Auto Center Rota 9"
+            data-desc="Um assistente treinado no seu negócio: responde cliente, consulta seus sistemas, agenda e chama uma pessoa quando precisa. &lt;em&gt;Pouca gente oferece.&lt;/em&gt;">
+            <span class="ic" aria-hidden="true">IA</span><b>Agentes de IA</b><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
-          <button class="tab t-soft" role="tab" id="tab-soft" aria-controls="p-soft" aria-selected="false" tabindex="-1" data-key="soft" data-title="Painel · Distribuidora Serra Azul">
-            <span class="ic" aria-hidden="true">{ }</span>
-            <b>Software sob medida</b>
-            <span class="d">Sistemas web, painéis e automações desenhados pro seu processo, no lugar da planilha que já não dá conta.</span>
-            <span class="bar" aria-hidden="true"><i></i></span>
+          <button class="tab t-soft" role="tab" id="tab-soft" aria-controls="p-soft" aria-selected="false" tabindex="-1" data-key="soft" data-title="Painel · Distribuidora Serra Azul"
+            data-desc="Sistemas web, painéis e automações desenhados pro seu processo, no lugar da planilha que já não dá conta.">
+            <span class="ic" aria-hidden="true">{ }</span><b>Software sob medida</b><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
-          <button class="tab t-site" role="tab" id="tab-site" aria-controls="p-site" aria-selected="false" tabindex="-1" data-key="site" data-title="Navegador · suaempresa.com.br">
-            <span class="ic" aria-hidden="true">www</span>
-            <b>Landing pages e sites</b>
-            <span class="d">Páginas rápidas, bonitas no celular e feitas pra converter. O código fica no seu GitHub, não preso numa plataforma.</span>
-            <span class="bar" aria-hidden="true"><i></i></span>
+          <button class="tab t-site" role="tab" id="tab-site" aria-controls="p-site" aria-selected="false" tabindex="-1" data-key="site" data-title="Editor · studioaurora.com.br"
+            data-desc="Páginas rápidas, bonitas no celular e feitas pra converter. O código fica no seu GitHub, não preso numa plataforma.">
+            <span class="ic" aria-hidden="true">www</span><b>Sites e landing pages</b><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
-          <button class="tab t-google" role="tab" id="tab-google" aria-controls="p-google" aria-selected="false" tabindex="-1" data-key="google" data-title="Perfil da Empresa · Padaria Estrela">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
-            <b>Sua empresa bem cadastrada no Google</b>
-            <span class="d">Otimização do Perfil da Empresa no Google, o antigo Google Meu Negócio, pra você aparecer certo na busca e no Maps.</span>
-            <span class="bar" aria-hidden="true"><i></i></span>
+          <button class="tab t-google" role="tab" id="tab-google" aria-controls="p-google" aria-selected="false" tabindex="-1" data-key="google" data-title="Perfil da Empresa · Padaria Estrela"
+            data-desc="Otimização do Perfil da Empresa no Google, o antigo Google Meu Negócio, pra você aparecer completo na busca e no Maps.">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span><b>Perfil no Google</b><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
         </div>
+        <p class="svc-d" id="svc-desc">Um assistente treinado no seu negócio: responde cliente, consulta seus sistemas, agenda e chama uma pessoa quando precisa. <em>Pouca gente oferece.</em></p>
 
         <div class="win">
           <div class="wbar">
@@ -108,64 +102,139 @@
             <button id="again" type="button">↻ Ver de novo</button>
           </div>
 
-          <div class="stage chatwin" id="p-ia" role="tabpanel" aria-labelledby="tab-ia">
-            <p class="msg c" data-s="1">Vocês fazem revisão de câmbio automático?</p>
-            <p class="typing" data-s="2" data-u="3" aria-hidden="true"><i></i><i></i><i></i></p>
-            <p class="chipline" data-s="3"><i></i>Consultou a tabela de preços · 1 s</p>
-            <p class="msg a" data-s="4">Fazemos! Leva meio dia e sai a partir de R$ 380. Quer que eu veja um horário esta semana?</p>
-            <p class="msg c" data-s="5">Quinta de manhã</p>
-            <p class="typing" data-s="6" data-u="7" aria-hidden="true"><i></i><i></i><i></i></p>
-            <p class="chipline" data-s="7"><i></i>Consultou a agenda · reservou o horário · 2 s</p>
-            <div class="okcard" data-s="8"><small>✓ Agendado</small><b>Revisão de câmbio</b> · quinta, 9h</div>
-            <p class="msg a" data-s="9">Reservado! Já avisei a oficina e te mando um lembrete na véspera.</p>
-            <p class="receipt" data-s="10">resolvido em 38 s · às 22h14 · equipe avisada</p>
-          </div>
-
-          <div class="stage" id="p-soft" role="tabpanel" aria-labelledby="tab-soft" hidden>
-            <div class="tiles">
-              <div class="tile"><small>Pedidos hoje</small><b class="k" data-s="0" data-count="42">42</b></div>
-              <div class="tile"><small>Em rota</small><b class="k" data-s="0" data-count="7">7</b></div>
-              <div class="tile"><small>Faturado</small><b class="k" data-s="0" data-count="8640" data-pre="R$ ">R$ 8.640</b></div>
+          <!-- 1. agente de IA: conversa à esquerda, o que o agente fez à direita -->
+          <div class="stage" id="p-ia" role="tabpanel" aria-labelledby="tab-ia">
+            <div class="app ia">
+              <div class="chat">
+                <div class="chat-h"><span class="av">R9</span><div><b>Auto Center Rota 9</b><small>atendente virtual · online</small></div></div>
+                <div class="feed">
+                  <p class="bub me rv" data-el="m1">Vocês fazem revisão de câmbio automático?</p>
+                  <p class="wk rv" data-el="w1"><i></i><span>Consultou a tabela de preços</span><em>2 s</em></p>
+                  <p class="bub ag rv" data-el="m2">Fazemos! Leva meio dia e sai a partir de R$ 380. Quer que eu veja um horário esta semana?</p>
+                  <p class="bub me rv" data-el="m3">Quinta de manhã</p>
+                  <p class="wk rv" data-el="w2"><i></i><span>Consultou a agenda e reservou</span><em>3 s</em></p>
+                  <div class="book rv" data-el="book"><small>✓ Agendado</small><b>Revisão de câmbio</b><span>quinta, 9h · Auto Center Rota 9</span></div>
+                  <p class="bub ag rv" data-el="m4">Reservado! Já avisei a oficina e te mando um lembrete na véspera.</p>
+                </div>
+                <div class="composer"><span class="ph" data-el="input">Mensagem</span><i class="snd" aria-hidden="true"></i></div>
+              </div>
+              <aside class="log">
+                <h4>O que o agente fez</h4>
+                <ol>
+                  <li class="rv done" data-el="l1"><b>Leu a pergunta</b><small>entendeu: revisão de câmbio</small></li>
+                  <li class="rv done" data-el="l2"><b>Consultou a tabela de preços</b><small>planilha da oficina</small></li>
+                  <li class="rv done" data-el="l3"><b>Consultou a agenda</b><small>quinta, 9h estava livre</small></li>
+                  <li class="rv done" data-el="l4"><b>Reservou o horário</b><small>agenda da oficina</small></li>
+                  <li class="rv done" data-el="l5"><b>Avisou a equipe</b><small>mensagem pro mecânico</small></li>
+                </ol>
+                <p class="log-f rv" data-el="lf">22h14 · ninguém da equipe precisou parar o que fazia</p>
+              </aside>
             </div>
-            <ul class="orders">
-              <li data-s="5"><span>#1043 · Padaria Estrela</span><span class="pill s0">Novo</span></li>
-              <li><span>#1042 · Mercado Bom Dia</span><span class="stack"><span class="pill s0" data-s="0" data-u="2">Novo</span><span class="pill s1" data-s="2" data-u="6">Em separação</span><span class="pill s2" data-s="6">Saiu pra entrega</span></span></li>
-              <li><span>#1041 · Lanchonete do Zé</span><span class="stack"><span class="pill s1" data-s="0" data-u="3">Em separação</span><span class="pill s2" data-s="3" data-u="7">Saiu pra entrega</span><span class="pill s3" data-s="7">Entregue</span></span></li>
-              <li><span>#1040 · Empório Serra</span><span class="stack"><span class="pill s2" data-s="0" data-u="4">Saiu pra entrega</span><span class="pill s3" data-s="4">Entregue</span></span></li>
-            </ul>
-            <p class="toast" data-s="8">✓ Cliente avisado no WhatsApp: “seu pedido saiu pra entrega”</p>
           </div>
 
+          <!-- 2. software sob medida: painel de pedidos com quadro que se move -->
+          <div class="stage" id="p-soft" role="tabpanel" aria-labelledby="tab-soft" hidden>
+            <div class="app soft">
+              <div class="side" aria-hidden="true"><b class="lg">SA</b><span class="on">Pedidos</span><span>Rotas</span><span>Clientes</span><span>Relatórios</span></div>
+              <div class="main">
+                <div class="main-h">
+                  <div><b>Pedidos de hoje</b><small>Distribuidora Serra Azul</small></div>
+                  <div class="kpis">
+                    <span><small>Pedidos</small><b data-el="k1">42</b></span>
+                    <span><small>Entregues</small><b data-el="k2">27</b></span>
+                    <span><small>Faturado</small><b data-el="k3">R$ 8.640</b></span>
+                  </div>
+                </div>
+                <div class="board">
+                  <section data-col="novo" style="--dot:var(--pink)"><h5>Novos</h5>
+                    <article class="kc rv" data-el="c1043"><b>#1043</b><span>Padaria Estrela</span><small>8 itens · R$ 1.240</small></article>
+                  </section>
+                  <section data-col="sep" style="--dot:var(--yellow)"><h5>Em separação</h5>
+                    <article class="kc"><b>#1039</b><span>Bar do Chico</span><small>20 itens · R$ 2.115</small></article>
+                  </section>
+                  <section data-col="rota" style="--dot:var(--turq)"><h5>Em rota</h5>
+                    <article class="kc" data-el="c1042" data-from="sep"><b>#1042</b><span>Mercado Bom Dia</span><small>12 itens · R$ 980</small></article>
+                  </section>
+                  <section data-col="ok" style="--dot:var(--green)"><h5>Entregues</h5>
+                    <article class="kc" data-el="c1041" data-from="rota"><b>#1041</b><span>Lanchonete do Zé</span><small>5 itens · R$ 410</small></article>
+                    <article class="kc"><b>#1040</b><span>Empório Serra</span><small>14 itens · R$ 1.630</small></article>
+                  </section>
+                </div>
+                <p class="toast rv" data-el="toast">✓ Cliente avisado no WhatsApp: “seu pedido saiu pra entrega”</p>
+              </div>
+              <i class="cur" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <!-- 3. site: o código é digitado e a página aparece ao lado -->
           <div class="stage" id="p-site" role="tabpanel" aria-labelledby="tab-site" hidden>
-            <div class="browser">
-              <div class="url"><i></i>suaempresa.com.br</div>
-              <div class="page" aria-hidden="true">
-                <div class="mn k" data-s="1"><i></i><i></i></div>
-                <i class="mh k" data-s="2"></i><i class="mp k" data-s="2"></i>
-                <i class="mb k" data-s="3"></i>
-                <div class="mg"><i class="k" data-s="4"></i><i class="k" data-s="5"></i><i class="k" data-s="6"></i></div>
+            <div class="app site">
+              <div class="code" aria-hidden="true">
+                <div class="code-h"><span class="tabf on">index.html</span><span class="tabf">estilo.css</span><em class="rv" data-el="saved">salvo ✓</em></div>
+                <pre><span class="ln rv"><span class="tg">&lt;nav&gt;</span>Studio Aurora<span class="tg">&lt;/nav&gt;</span></span><span class="ln rv"><span class="tg">&lt;h1&gt;</span>Pilates pertinho de você.<span class="tg">&lt;/h1&gt;</span></span><span class="ln rv"><span class="tg">&lt;p&gt;</span>Turmas pequenas, aula grátis.<span class="tg">&lt;/p&gt;</span></span><span class="ln rv"><span class="tg">&lt;a</span> <span class="at">class</span>=<span class="st">"botao"</span><span class="tg">&gt;</span>Quero experimentar<span class="tg">&lt;/a&gt;</span></span><span class="ln rv"><span class="tg">&lt;section</span> <span class="at">class</span>=<span class="st">"turmas"</span><span class="tg">&gt;</span>…<span class="tg">&lt;/section&gt;</span></span></pre>
+                <div class="term rv" data-el="term"><span>$ </span><span data-el="cmd">git push origin main</span><span class="ok rv" data-el="pub">✓ publicado em studioaurora.com.br</span></div>
+              </div>
+              <div class="prev">
+                <div class="prev-h"><i></i><span>studioaurora.com.br</span><div class="vp"><b class="on" data-el="vpd">Computador</b><b data-el="vpm">Celular</b></div></div>
+                <div class="prev-b">
+                  <div class="mini" data-el="mini">
+                    <div class="mini-nav rv" data-p="0"><b>Studio Aurora</b><span>Agendar aula</span></div>
+                    <h3 class="rv" data-p="1">Pilates pertinho de você.</h3>
+                    <p class="rv" data-p="2">Turmas pequenas, com a primeira aula grátis.</p>
+                    <span class="mini-btn rv" data-p="3">Quero experimentar</span>
+                    <div class="mini-cards rv" data-p="4"><span>Manhã<small>7h às 11h</small></span><span>Tarde<small>14h às 17h</small></span><span>Noite<small>18h às 21h</small></span></div>
+                  </div>
+                </div>
+                <div class="lh rv" data-el="lh">
+                  <span class="ringb" data-el="ring" style="--p:.98"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" cx="30" cy="30" r="26"/></svg><b data-el="lhn">98</b></span>
+                  <span><b>Desempenho</b><small>medido no Lighthouse</small></span>
+                </div>
+              </div>
+              <i class="cur" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <!-- 4. Google: o perfil da empresa vai sendo completado -->
+          <div class="stage" id="p-google" role="tabpanel" aria-labelledby="tab-google" hidden>
+            <div class="app goo">
+              <div class="srch"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-el="q">padaria perto de mim</span></div>
+              <div class="goo-b">
+                <div class="biz">
+                  <div class="photos" aria-hidden="true">
+                    <span class="slot"><svg class="rv" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice"><rect width="120" height="84" fill="#FFE9A8"/><ellipse cx="60" cy="48" rx="40" ry="21" fill="#C9822B"/><path d="M38 40l9 13M56 35l9 15M74 38l8 12" stroke="#F3D08A" stroke-width="4" stroke-linecap="round"/></svg></span>
+                    <span class="slot"><svg class="rv" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice"><rect width="120" height="84" fill="#FFD3E2"/><rect x="38" y="34" width="38" height="30" rx="8" fill="#fff"/><path d="M76 40h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#fff" stroke-width="5"/><path d="M48 26q4-5 0-10M60 26q4-5 0-10" stroke="#C2577E" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>
+                    <span class="slot"><svg class="rv" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice"><rect width="120" height="84" fill="#BFEDEA"/><rect x="26" y="34" width="68" height="50" fill="#fff"/><path d="M20 20h80l6 16H14z" fill="#FF3D8B"/><path d="M38 20l-4 16M56 20l-2 16M74 20l2 16M92 20l4 16" stroke="#fff" stroke-width="5"/><rect x="52" y="52" width="18" height="32" rx="2" fill="#0A2A1C"/></svg></span>
+                  </div>
+                  <b class="biz-n">Padaria Estrela do Bairro</b>
+                  <p class="biz-r"><span class="rate" aria-hidden="true">★★★★★</span> 4,8 (127)<span class="rv" data-el="cat"> · Padaria · Café da manhã</span></p>
+                  <ul class="biz-i">
+                    <li class="rv" data-el="i1"><b>Aberto</b> · fecha às 19h</li>
+                    <li class="rv" data-el="i2">Rua das Acácias, 120 · Vila Nova</li>
+                  </ul>
+                  <div class="biz-a"><span class="rv" data-el="a1">Ligar</span><span class="rv" data-el="a2">Rotas</span><span class="rv" data-el="a3">WhatsApp</span></div>
+                  <div class="rev rv" data-el="rev"><p>“Pão quentinho toda manhã, atendimento ótimo.” <small>Carla</small></p><p class="reply"><b>Resposta do proprietário</b> <span data-el="reply">Obrigado, Carla! Te esperamos amanhã cedo.</span></p></div>
+                </div>
+                <aside class="gside">
+                  <div class="score"><span class="ringb" data-el="gring" style="--p:1"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" cx="30" cy="30" r="26"/></svg><b data-el="pct">100</b></span><span><b>Perfil preenchido</b><small>quanto do cadastro está completo</small></span></div>
+                  <ul class="todo">
+                    <li class="done" data-el="t1">Categorias certas</li>
+                    <li class="done" data-el="t2">Fotos novas</li>
+                    <li class="done" data-el="t3">Horário e endereço</li>
+                    <li class="done" data-el="t4">Avaliações respondidas</li>
+                  </ul>
+                  <div class="map rv" data-el="map" aria-hidden="true">
+                    <svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice">
+                      <rect class="m-bg" width="300" height="160"/>
+                      <rect class="m-pk" x="196" y="14" width="80" height="52" rx="8"/>
+                      <path class="m-wt" d="M-10 130C60 110 90 150 160 132S260 108 310 124v50H-10z"/>
+                      <path class="m-rd" d="M-10 44h320M-10 96h320M60-10v180M150-10v180M236-10v180"/>
+                      <g class="pin"><path d="M150 100c-11-15-16-22-16-31a16 16 0 0 1 32 0c0 9-5 16-16 31z"/><circle cx="150" cy="69" r="6"/></g>
+                    </svg>
+                    <span class="lbl">No mapa, com rota e telefone</span>
+                  </div>
+                </aside>
               </div>
             </div>
-            <div class="scores k" data-s="7">
-              <div class="score"><b data-count="98">98</b><small>Desempenho</small></div>
-              <div class="score"><b data-count="100">100</b><small>Acessibilidade</small></div>
-              <div class="score"><b data-count="100">100</b><small>Boas práticas</small></div>
-              <div class="score"><b data-count="100">100</b><small>SEO</small></div>
-            </div>
-            <p class="chipline" data-s="8"><i></i>Publicado · código em github.com/suaempresa/site</p>
-          </div>
-
-          <div class="stage" id="p-google" role="tabpanel" aria-labelledby="tab-google" hidden>
-            <div class="gcard">
-              <div class="ghead"><b>Padaria Estrela do Bairro</b><small>Padaria · Vila Nova</small></div>
-              <div class="prog"><span>Perfil preenchido</span><b data-wt="40,55,70,85,100">100%</b><div class="track"><i data-w="40,55,70,85,100"></i></div></div>
-              <ul class="checks">
-                <li class="dim" data-s="1">Categorias certas</li><li class="dim" data-s="2">Fotos novas</li>
-                <li class="dim" data-s="3">Horário e telefone</li><li class="dim" data-s="4">Avaliações respondidas</li>
-              </ul>
-            </div>
-            <div class="gmap k" data-s="5"><span class="pin"></span><span class="lbl">No mapa, com rota e telefone</span></div>
-            <div class="gacts"><span class="k" data-s="6">Ligar</span><span class="k" data-s="7">Rotas</span><span class="k" data-s="8">WhatsApp</span></div>
           </div>
         </div>
       </div>
@@ -294,7 +363,7 @@
 <div class="sete" aria-hidden="true"></div>
 <footer>
   <div class="wrap">
-    <span><b>saíra</b> · sites, software e agentes de IA</span>
+    <span><b>Saíra Tech</b> · sites, software e agentes de IA</span>
     <span>O nome vem da saíra-sete-cores, ave da Mata Atlântica.</span>
   </div>
 </footer>

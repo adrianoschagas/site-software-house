@@ -1,4 +1,4 @@
-# Saíra Studio (nome provisório)
+# Saíra Tech
 
 Site de um estúdio brasileiro de software: sites e landing pages, software sob medida, agentes de IA para empresas e otimização do Perfil da Empresa no Google.
 
@@ -36,6 +36,5 @@ O site pronto fica na pasta `dist/`. Para conferir o resultado antes de publicar
 
 ## Ainda provisório
 
-- O nome "Saíra" e a marca.
-- Os projetos do portfólio (são exemplos).
+- Os projetos do portfólio, fora o primeiro (são exemplos).
 - E-mail e demais contatos.
