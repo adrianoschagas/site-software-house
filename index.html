@@ -106,28 +106,28 @@
           <div class="stage" id="p-ia" role="tabpanel" aria-labelledby="tab-ia">
             <div class="app ia">
               <div class="chat">
-                <div class="chat-h"><span class="av">R9</span><div><b>Auto Center Rota 9</b><small>atendente virtual · online</small></div></div>
-                <div class="feed">
-                  <p class="bub me rv" data-el="m1">Vocês fazem revisão de câmbio automático?</p>
+                <div class="chat-h"><span class="av">R9</span><div><b>Auto Center Rota 9</b><small data-el="status">atendente virtual · online</small></div></div>
+                <div class="feed" data-el="feed">
+                  <p class="bub me rv" data-el="m1"><span class="tx">Vocês fazem revisão de câmbio automático?</span><small class="tm">22:14 ✓✓</small></p>
                   <p class="wk rv" data-el="w1"><i></i><span>Consultou a tabela de preços</span><em>2 s</em></p>
-                  <p class="bub ag rv" data-el="m2">Fazemos! Leva meio dia e sai a partir de R$ 380. Quer que eu veja um horário esta semana?</p>
-                  <p class="bub me rv" data-el="m3">Quinta de manhã</p>
+                  <p class="bub ag rv" data-el="m2"><span class="tx">Fazemos! Leva meio dia e sai a partir de R$ 380. Quer que eu veja um horário esta semana?</span><small class="tm">22:14</small></p>
+                  <p class="bub me rv" data-el="m3"><span class="tx">Quinta de manhã</span><small class="tm">22:15 ✓✓</small></p>
                   <p class="wk rv" data-el="w2"><i></i><span>Consultou a agenda e reservou</span><em>3 s</em></p>
                   <div class="book rv" data-el="book"><small>✓ Agendado</small><b>Revisão de câmbio</b><span>quinta, 9h · Auto Center Rota 9</span></div>
-                  <p class="bub ag rv" data-el="m4">Reservado! Já avisei a oficina e te mando um lembrete na véspera.</p>
+                  <p class="bub ag rv" data-el="m4"><span class="tx">Reservado! Já avisei a oficina e te lembro na véspera.</span><small class="tm">22:15</small></p>
                 </div>
-                <div class="composer"><span class="ph" data-el="input">Mensagem</span><i class="snd" aria-hidden="true"></i></div>
+                <div class="composer"><span class="ph" data-el="input">Mensagem</span><i class="snd" data-el="snd" aria-hidden="true"></i></div>
               </div>
               <aside class="log">
                 <h4>O que o agente fez</h4>
                 <ol>
-                  <li class="rv done" data-el="l1"><b>Leu a pergunta</b><small>entendeu: revisão de câmbio</small></li>
-                  <li class="rv done" data-el="l2"><b>Consultou a tabela de preços</b><small>planilha da oficina</small></li>
-                  <li class="rv done" data-el="l3"><b>Consultou a agenda</b><small>quinta, 9h estava livre</small></li>
-                  <li class="rv done" data-el="l4"><b>Reservou o horário</b><small>agenda da oficina</small></li>
-                  <li class="rv done" data-el="l5"><b>Avisou a equipe</b><small>mensagem pro mecânico</small></li>
+                  <li class="rv done" data-el="l1" data-doing="Lendo a pergunta…"><b>Leu a pergunta</b><small>entendeu: revisão de câmbio</small></li>
+                  <li class="rv done" data-el="l2" data-doing="Consultando a tabela de preços…"><b>Consultou a tabela de preços</b><small>planilha da oficina</small></li>
+                  <li class="rv done" data-el="l3" data-doing="Consultando a agenda…"><b>Consultou a agenda</b><small>quinta, 9h estava livre</small></li>
+                  <li class="rv done" data-el="l4" data-doing="Reservando o horário…"><b>Reservou o horário</b><small>agenda da oficina</small></li>
+                  <li class="rv done" data-el="l5" data-doing="Avisando a equipe…"><b>Avisou a equipe</b><small>mensagem pro mecânico</small></li>
                 </ol>
-                <p class="log-f rv" data-el="lf">22h14 · ninguém da equipe precisou parar o que fazia</p>
+                <p class="log-f rv" data-el="lf">22h15 · ninguém da equipe precisou parar o que fazia</p>
               </aside>
             </div>
           </div>
@@ -147,20 +147,23 @@
                 </div>
                 <div class="board">
                   <section data-col="novo" style="--dot:var(--pink)"><h5>Novos</h5>
-                    <article class="kc rv" data-el="c1043"><b>#1043</b><span>Padaria Estrela</span><small>8 itens · R$ 1.240</small></article>
+                    <article class="kc rv" data-el="cnew"><b>#1045 <em>Pix</em></b><span>Padaria Estrela</span><small>8 itens · R$ 1.240</small></article>
+                    <article class="kc"><b>#1044 <em>Boleto</em></b><span>Cantina da Nona</span><small>6 itens · R$ 520</small></article>
                   </section>
                   <section data-col="sep" style="--dot:var(--yellow)"><h5>Em separação</h5>
-                    <article class="kc"><b>#1039</b><span>Bar do Chico</span><small>20 itens · R$ 2.115</small></article>
+                    <article class="kc"><b>#1041 <em>Pix</em></b><span>Bar do Chico</span><small>20 itens · R$ 2.115</small></article>
+                    <article class="kc"><b>#1040 <em>Pix</em></b><span>Sacolão Vila Nova</span><small>31 itens · R$ 1.870</small></article>
                   </section>
                   <section data-col="rota" style="--dot:var(--turq)"><h5>Em rota</h5>
-                    <article class="kc" data-el="c1042" data-from="sep"><b>#1042</b><span>Mercado Bom Dia</span><small>12 itens · R$ 980</small></article>
+                    <article class="kc" data-el="ca" data-from="sep"><b>#1042 <em>Pix</em></b><span>Mercado Bom Dia</span><small>12 itens · R$ 980</small></article>
+                    <article class="kc"><b>#1038 <em>Boleto</em></b><span>Hotel Mirante</span><small>44 itens · R$ 3.260</small></article>
                   </section>
                   <section data-col="ok" style="--dot:var(--green)"><h5>Entregues</h5>
-                    <article class="kc" data-el="c1041" data-from="rota"><b>#1041</b><span>Lanchonete do Zé</span><small>5 itens · R$ 410</small></article>
-                    <article class="kc"><b>#1040</b><span>Empório Serra</span><small>14 itens · R$ 1.630</small></article>
+                    <article class="kc" data-el="cb" data-from="rota"><b>#1039 <em>Pix</em></b><span>Lanchonete do Zé</span><small>5 itens · R$ 410</small></article>
+                    <article class="kc"><b>#1037 <em>Pix</em></b><span>Empório Serra</span><small>14 itens · R$ 1.630</small></article>
                   </section>
                 </div>
-                <p class="toast rv" data-el="toast">✓ Cliente avisado no WhatsApp: “seu pedido saiu pra entrega”</p>
+                <p class="toast rv off" data-el="toast">✓ Cliente avisado no WhatsApp: “seu pedido saiu pra entrega”</p>
               </div>
               <i class="cur" aria-hidden="true"></i>
             </div>
@@ -171,7 +174,7 @@
             <div class="app site">
               <div class="code" aria-hidden="true">
                 <div class="code-h"><span class="tabf on">index.html</span><span class="tabf">estilo.css</span><em class="rv" data-el="saved">salvo ✓</em></div>
-                <pre><span class="ln rv"><span class="tg">&lt;nav&gt;</span>Studio Aurora<span class="tg">&lt;/nav&gt;</span></span><span class="ln rv"><span class="tg">&lt;h1&gt;</span>Pilates pertinho de você.<span class="tg">&lt;/h1&gt;</span></span><span class="ln rv"><span class="tg">&lt;p&gt;</span>Turmas pequenas, aula grátis.<span class="tg">&lt;/p&gt;</span></span><span class="ln rv"><span class="tg">&lt;a</span> <span class="at">class</span>=<span class="st">"botao"</span><span class="tg">&gt;</span>Quero experimentar<span class="tg">&lt;/a&gt;</span></span><span class="ln rv"><span class="tg">&lt;section</span> <span class="at">class</span>=<span class="st">"turmas"</span><span class="tg">&gt;</span>…<span class="tg">&lt;/section&gt;</span></span></pre>
+                <pre><span class="ln rv"><span class="tg">&lt;nav&gt;</span>Studio Aurora <span class="tg">&lt;a&gt;</span>Agendar aula<span class="tg">&lt;/a&gt;&lt;/nav&gt;</span></span><span class="ln rv"><span class="tg">&lt;img</span> <span class="at">src</span>=<span class="st">"aula.jpg"</span> <span class="at">alt</span>=<span class="st">"Aula em grupo"</span><span class="tg">&gt;</span></span><span class="ln rv"><span class="tg">&lt;h1&gt;</span>Pilates pertinho de você.<span class="tg">&lt;/h1&gt;</span></span><span class="ln rv"><span class="tg">&lt;p&gt;</span>Turmas pequenas, com a primeira aula grátis.<span class="tg">&lt;/p&gt;</span></span><span class="ln rv"><span class="tg">&lt;a</span> <span class="at">class</span>=<span class="st">"botao"</span><span class="tg">&gt;</span>Quero experimentar<span class="tg">&lt;/a&gt;</span></span><span class="ln rv"><span class="tg">&lt;section</span> <span class="at">class</span>=<span class="st">"turmas"</span><span class="tg">&gt;</span>…<span class="tg">&lt;/section&gt;</span></span></pre>
                 <div class="term rv" data-el="term"><span>$ </span><span data-el="cmd">git push origin main</span><span class="ok rv" data-el="pub">✓ publicado em studioaurora.com.br</span></div>
               </div>
               <div class="prev">
@@ -179,10 +182,11 @@
                 <div class="prev-b">
                   <div class="mini" data-el="mini">
                     <div class="mini-nav rv" data-p="0"><b>Studio Aurora</b><span>Agendar aula</span></div>
-                    <h3 class="rv" data-p="1">Pilates pertinho de você.</h3>
-                    <p class="rv" data-p="2">Turmas pequenas, com a primeira aula grátis.</p>
-                    <span class="mini-btn rv" data-p="3">Quero experimentar</span>
-                    <div class="mini-cards rv" data-p="4"><span>Manhã<small>7h às 11h</small></span><span>Tarde<small>14h às 17h</small></span><span>Noite<small>18h às 21h</small></span></div>
+                    <div class="mini-img rv" data-p="1"><i></i><i></i><i></i></div>
+                    <h3 class="rv" data-p="2">Pilates pertinho de você.</h3>
+                    <p class="rv" data-p="3">Turmas pequenas, com a primeira aula grátis.</p>
+                    <span class="mini-btn rv" data-p="4">Quero experimentar</span>
+                    <div class="mini-cards rv" data-p="5"><span>Manhã<small>7h às 11h</small></span><span>Tarde<small>14h às 17h</small></span><span>Noite<small>18h às 21h</small></span></div>
                   </div>
                 </div>
                 <div class="lh rv" data-el="lh">
@@ -198,12 +202,12 @@
           <div class="stage" id="p-google" role="tabpanel" aria-labelledby="tab-google" hidden>
             <div class="app goo">
               <div class="srch"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-el="q">padaria perto de mim</span></div>
-              <div class="goo-b">
+              <div class="goo-b rv" data-el="result">
                 <div class="biz">
                   <div class="photos" aria-hidden="true">
-                    <span class="slot"><svg class="rv" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice"><rect width="120" height="84" fill="#FFE9A8"/><ellipse cx="60" cy="48" rx="40" ry="21" fill="#C9822B"/><path d="M38 40l9 13M56 35l9 15M74 38l8 12" stroke="#F3D08A" stroke-width="4" stroke-linecap="round"/></svg></span>
-                    <span class="slot"><svg class="rv" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice"><rect width="120" height="84" fill="#FFD3E2"/><rect x="38" y="34" width="38" height="30" rx="8" fill="#fff"/><path d="M76 40h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#fff" stroke-width="5"/><path d="M48 26q4-5 0-10M60 26q4-5 0-10" stroke="#C2577E" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>
-                    <span class="slot"><svg class="rv" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice"><rect width="120" height="84" fill="#BFEDEA"/><rect x="26" y="34" width="68" height="50" fill="#fff"/><path d="M20 20h80l6 16H14z" fill="#FF3D8B"/><path d="M38 20l-4 16M56 20l-2 16M74 20l2 16M92 20l4 16" stroke="#fff" stroke-width="5"/><rect x="52" y="52" width="18" height="32" rx="2" fill="#0A2A1C"/></svg></span>
+                    <span class="slot"><svg class="rv" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ph1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F6B94A"/></linearGradient></defs><rect width="120" height="84" fill="url(#ph1)"/><ellipse cx="60" cy="74" rx="52" ry="8" fill="#B8791E" opacity=".35"/><ellipse cx="48" cy="52" rx="34" ry="19" fill="#C9822B"/><ellipse cx="48" cy="48" rx="31" ry="14" fill="#DC9A3C"/><path d="M28 44l8 10M43 40l8 12M58 42l7 10" stroke="#F6D9A0" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="88" cy="58" rx="20" ry="12" fill="#B9702A"/><ellipse cx="88" cy="55" rx="17" ry="8" fill="#D08D3A"/></svg></span>
+                    <span class="slot"><svg class="rv" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ph2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD9E6"/><stop offset="1" stop-color="#F59AB9"/></linearGradient></defs><rect width="120" height="84" fill="url(#ph2)"/><ellipse cx="60" cy="68" rx="34" ry="6" fill="#B24A74" opacity=".3"/><path d="M38 34h40v18a14 14 0 0 1-14 14H52a14 14 0 0 1-14-14z" fill="#fff"/><path d="M78 40h5a7 7 0 0 1 0 14h-6" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="58" cy="35" rx="19" ry="4" fill="#6B3A1E"/><path d="M50 24q4-5 0-10M62 24q4-5 0-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg></span>
+                    <span class="slot"><svg class="rv" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ph3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ADFF0"/><stop offset="1" stop-color="#D6F4EF"/></linearGradient></defs><rect width="120" height="84" fill="url(#ph3)"/><rect x="22" y="30" width="76" height="54" fill="#FFF8EC"/><path d="M16 18h88l6 16H10z" fill="#FF3D8B"/><path d="M34 18l-4 16M52 18l-2 16M70 18l2 16M88 18l4 16" stroke="#fff" stroke-width="6"/><rect x="30" y="44" width="24" height="20" rx="2" fill="#9ADFF0"/><rect x="64" y="44" width="22" height="40" rx="2" fill="#0A2A1C"/><circle cx="82" cy="65" r="1.6" fill="#FFD400"/></svg></span>
                   </div>
                   <b class="biz-n">Padaria Estrela do Bairro</b>
                   <p class="biz-r"><span class="rate" aria-hidden="true">★★★★★</span> 4,8 (127)<span class="rv" data-el="cat"> · Padaria · Café da manhã</span></p>
