@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel de pedidos · Saíra Tech</title>
+  <style>
+    :root{--bg:#FFFCF2;--surface:#fff;--ink:#0A2A1C;--muted:#4A6155;--line:#E2E4D0;--green:#00A24A;--yellow:#FFD400;--pink:#FF3D8B;--blue:#1A49E8;color-scheme:light}
+    @media (prefers-color-scheme:dark){:root{--bg:#06170F;--surface:#0C261A;--ink:#F2F7EC;--muted:#A3B8AB;--line:#1E3F2E;--blue:#FFD400;color-scheme:dark}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+    h1{margin:0;font-size:1.7rem;letter-spacing:-.02em}
+    .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+    .muted{color:var(--muted)}
+    button,input{font:inherit}
+    .btn{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+    .btn.go{background:var(--yellow);border-color:var(--yellow);color:#0A2A1C}
+    .btn.sm{padding:6px 12px;font-size:14px}
+    .btn.danger{border-color:var(--pink);color:var(--pink)}
+    :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+    .login{max-width:380px;margin:12vh auto 0;display:grid;gap:14px;background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:26px;box-shadow:8px 8px 0 var(--green)}
+    .login input{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+    .msg{padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--pink) 16%,var(--surface));font-size:15px}
+    .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .filtros button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+    .lista{display:grid;gap:14px}
+    .ped{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:10px}
+    .ped.atendido{opacity:.62}
+    .ped header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+    .ped h2{margin:0;font-size:1.2rem}
+    .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--yellow);color:#0A2A1C}
+    .ped.atendido .tag{background:var(--line);color:var(--muted)}
+    .ped dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:15px}
+    .ped dt{color:var(--muted)}
+    .ped dd{margin:0;overflow-wrap:anywhere}
+    .ped p{margin:0;padding:12px 14px;border-radius:12px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}
+    .acoes{display:flex;flex-wrap:wrap;gap:8px}
+    a{color:inherit}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <form class="login" id="login">
+    <h1>Painel de pedidos</h1>
+    <p class="muted" style="margin:0">Pedidos enviados pelo formulário do site.</p>
+    <label for="senha" class="muted">Senha do painel</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <p class="msg" id="login-msg" role="alert" hidden></p>
+    <button class="btn go" type="submit">Entrar</button>
+  </form>
+
+  <main id="app" hidden>
+    <div class="top">
+      <div><h1>Pedidos</h1><span class="muted" id="resumo"></span></div>
+      <div class="acoes"><button class="btn sm" id="recarregar" type="button">Atualizar</button><button class="btn sm" id="sair" type="button">Sair</button></div>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar">
+      <button class="btn sm" data-f="novo" aria-pressed="true" type="button">Novos</button>
+      <button class="btn sm" data-f="atendido" aria-pressed="false" type="button">Atendidos</button>
+      <button class="btn sm" data-f="todos" aria-pressed="false" type="button">Todos</button>
+    </div>
+    <p class="msg" id="app-msg" role="alert" hidden></p>
+    <div class="lista" id="lista"></div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var API = '/api/pedidos', senha = '', pedidos = [], filtro = 'novo';
+  var login = document.getElementById('login'), app = document.getElementById('app'), lista = document.getElementById('lista');
+  var ERROS = { 'senha': 'Senha incorreta.', 'painel-sem-senha': 'O painel ainda não tem senha configurada no servidor (variável PAINEL_SENHA).', 'sem-banco': 'O banco de dados ainda não foi ligado ao site (binding DB).' };
+  try { senha = sessionStorage.getItem('painel') || ''; } catch (e) {}
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ authorization: 'Bearer ' + senha, 'content-type': 'application/json' }, opts.headers || {});
+    return fetch(API + (path || ''), opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.erro || ('http-' + r.status)); return j; });
+    });
+  }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === 'text') n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function data(iso) { return new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }); }
+  function linha(dl, rotulo, valor, href) {
+    if (!valor) return;
+    dl.appendChild(el('dt', { text: rotulo }));
+    dl.appendChild(el('dd', {}, [href ? el('a', { href: href, target: '_blank', rel: 'noopener', text: valor }) : document.createTextNode(valor)]));
+  }
+  function desenhar() {
+    var novos = pedidos.filter(function (p) { return p.status === 'novo'; }).length;
+    document.getElementById('resumo').textContent = pedidos.length + ' no total · ' + novos + ' novo' + (novos === 1 ? '' : 's');
+    lista.textContent = '';
+    var ver = pedidos.filter(function (p) { return filtro === 'todos' || p.status === filtro; });
+    if (!ver.length) { lista.appendChild(el('p', { class: 'muted', text: filtro === 'novo' ? 'Nenhum pedido novo por enquanto.' : 'Nada por aqui.' })); return; }
+    ver.forEach(function (p) {
+      var dl = el('dl');
+      var zap = (p.whatsapp || '').replace(/\D/g, '');
+      linha(dl, 'WhatsApp', p.whatsapp, zap ? 'https://wa.me/55' + zap : null);
+      linha(dl, 'E-mail', p.email, p.email ? 'mailto:' + p.email : null);
+      linha(dl, 'Empresa', p.empresa);
+      linha(dl, 'Precisa de', p.servicos);
+      linha(dl, 'Retorno por', p.canal);
+      var marcar = el('button', { class: 'btn sm', type: 'button', text: p.status === 'novo' ? 'Marcar como atendido' : 'Voltar pra novo' });
+      marcar.addEventListener('click', function () {
+        var novo = p.status === 'novo' ? 'atendido' : 'novo';
+        api('/' + p.id, { method: 'PATCH', body: JSON.stringify({ status: novo }) }).then(function () { p.status = novo; desenhar(); }).catch(mostrarErro);
+      });
+      var apagar = el('button', { class: 'btn sm danger', type: 'button', text: 'Apagar' });
+      apagar.addEventListener('click', function () {
+        if (apagar.dataset.certo !== '1') { apagar.dataset.certo = '1'; apagar.textContent = 'Apagar de vez? Clique de novo'; setTimeout(function () { apagar.dataset.certo = ''; apagar.textContent = 'Apagar'; }, 4000); return; }
+        api('/' + p.id, { method: 'DELETE' }).then(function () { pedidos = pedidos.filter(function (x) { return x !== p; }); desenhar(); }).catch(mostrarErro);
+      });
+      lista.appendChild(el('article', { class: 'ped ' + p.status }, [
+        el('header', {}, [el('h2', { text: p.nome }), el('span', {}, [el('span', { class: 'tag', text: p.status === 'novo' ? 'novo' : 'atendido' }), document.createTextNode(' '), el('span', { class: 'muted', text: data(p.criado_em) })])]),
+        dl, el('p', { text: p.mensagem }), el('div', { class: 'acoes' }, [marcar, apagar]),
+      ]));
+    });
+  }
+  function mostrarErro(e) { var m = document.getElementById('app-msg'); m.textContent = ERROS[e.message] || 'Não deu certo agora. Tente de novo.'; m.hidden = false; setTimeout(function () { m.hidden = true; }, 5000); }
+  function carregar() {
+    return api('').then(function (j) {
+      pedidos = j.pedidos; login.hidden = true; app.hidden = false; desenhar();
+      try { sessionStorage.setItem('painel', senha); } catch (e) {}
+    });
+  }
+  function sair() { senha = ''; try { sessionStorage.removeItem('painel'); } catch (e) {} app.hidden = true; login.hidden = false; }
+
+  login.addEventListener('submit', function (e) {
+    e.preventDefault();
+    senha = document.getElementById('senha').value;
+    carregar().catch(function (err) { var m = document.getElementById('login-msg'); m.textContent = ERROS[err.message] || 'Não consegui falar com o servidor.'; m.hidden = false; });
+  });
+  document.getElementById('recarregar').addEventListener('click', function () { carregar().catch(mostrarErro); });
+  document.getElementById('sair').addEventListener('click', sair);
+  [].forEach.call(document.querySelectorAll('.filtros button'), function (b) {
+    b.addEventListener('click', function () {
+      filtro = b.getAttribute('data-f');
+      [].forEach.call(document.querySelectorAll('.filtros button'), function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      desenhar();
+    });
+  });
+  if (senha) carregar().catch(sair);
+})();
+</script>
+</body>
+</html>
