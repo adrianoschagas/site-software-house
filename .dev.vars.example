@@ -1,0 +1,3 @@
+# Copie para .dev.vars para testar o painel na sua maquina (npm run dev:api).
+# Em producao, defina PAINEL_SENHA nas variaveis do projeto na Cloudflare.
+PAINEL_SENHA=troque-por-uma-senha-de-teste

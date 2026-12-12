@@ -50,6 +50,9 @@ export function initForest(hero, canvas, countEl) {
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -95, right: 95, top: 62, bottom: -62, near: 1, far: 190 });
   sun.shadow.bias = -0.0006;
+  // a sombra da mata é calculada uma vez e reaproveitada: só é refeita enquanto um ipê novo cresce
+  sun.shadow.autoUpdate = false;
+  sun.shadow.needsUpdate = true;
   scene.add(sun);
 
   // terreno com cor por vértice
@@ -141,10 +144,13 @@ export function initForest(hero, canvas, countEl) {
   const glow = (hex) => new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
   const beam = new THREE.Mesh(new THREE.ConeGeometry(2.4, 7, 24, 1, true).translate(0, -3.5, 0), glow(0xFFF2B0));
   const pool = new THREE.Mesh(new THREE.CircleGeometry(5, 28).rotateX(-PI / 2), glow(0xFFF2B0));
+  // sombra do helicóptero: um disco escuro no chão, bem mais barato que refazer o mapa de sombras a cada quadro
+  const blob = new THREE.Mesh(new THREE.CircleGeometry(2.7, 20).rotateX(-PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0x04281C, transparent: true, opacity: 0.2, depthWrite: false }));
   let tailRotor;
   {
     const mY = std(0xFFD400, 0.5), mG = std(0x00A24A, 0.6), mB = std(0x1A49E8, 0.2), mK = std(0x0A2A1C, 0.7);
-    const add = (geo, mat, x, y, z, parent = tiltG) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; };
+    const add = (geo, mat, x, y, z, parent = tiltG) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
     add(new THREE.SphereGeometry(1, 10, 8), mY, 0, 0, 0).scale.set(1.55, 1, 1.05);
     add(new THREE.SphereGeometry(0.8, 10, 8), mB, 0.72, 0.16, 0).scale.set(1.1, 0.93, 1.02);
     add(new THREE.CylinderGeometry(0.1, 0.3, 2.8, 6), mG, -2.5, 0.25, 0).rotation.z = PI / 2;
@@ -163,7 +169,7 @@ export function initForest(hero, canvas, countEl) {
     }
     beam.position.set(1.3, -0.5, 0); beam.rotation.z = 0.6; tiltG.add(beam);
     heli.add(tiltG); heli.scale.setScalar(1.9); heli.position.set(12, 12, -4);
-    scene.add(heli, pool);
+    scene.add(heli, pool, blob);
   }
 
   // araras e saíras
@@ -217,6 +223,7 @@ export function initForest(hero, canvas, countEl) {
   const flight = new THREE.Plane(new THREE.Vector3(0, 1, 0), -11), hit = new THREE.Vector3();
   const target = new THREE.Vector3(12, 0, -4), vel = new THREE.Vector3(), par = new THREE.Vector2(), cursor = new THREE.Vector3();
   const KEEP = 13;                       // distância lateral que o helicóptero mantém do cursor
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.5), shadowUntil = 0, slow = 0, frames = 0;
   let side = 1, active = false, idle = null, yaw = 0, planted = 0, clock = 0, nightT = 0, nightK = 0;
   function setNdc(e) {
     const r = canvas.getBoundingClientRect();
@@ -236,13 +243,13 @@ export function initForest(hero, canvas, countEl) {
     if (!hits.length) return;
     const p = hits[0].point;
     if (riverD(p.x, p.z) < 7.6 || ground(p.x, p.z) < 0.3) return;          // no rio não nasce ipê
-    if (addTree('leaf', p.x, p.z, rnd(1.15, 1.7), pick(IPES), clock)) { planted++; if (countEl) countEl.textContent = planted; }
-    if (reduce) { trees[trees.length - 1].born = -1; renderOnce(); }
+    if (addTree('leaf', p.x, p.z, rnd(1.15, 1.7), pick(IPES), clock)) { planted++; if (countEl) countEl.textContent = planted; shadowUntil = clock + 1.1; }
+    if (reduce) { trees[trees.length - 1].born = -1; sun.shadow.needsUpdate = true; renderOnce(); }
   });
 
   function resize() {
     const w = hero.clientWidth, h = hero.clientHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     if (w < 700) { camera.fov = 50; camera.setViewOffset(w, h, 0, -h * 0.2, w, h); }        // cena desce: o texto fica no céu
@@ -304,6 +311,8 @@ export function initForest(hero, canvas, countEl) {
     // mancha de luz do farol no chão, à frente do helicóptero
     const reach = (hp.y - gh) * 0.7 + 2.5, px = hp.x + Math.cos(yaw) * reach, pz = hp.z - Math.sin(yaw) * reach;
     pool.position.set(px, Math.max(-0.6, ground(px, pz)) + 0.3, pz);
+    blob.position.set(hp.x + 1.5, gh + 0.32, hp.z - 1);
+    if (t <= shadowUntil) sun.shadow.needsUpdate = true;
 
     updateTrees(t, hp.x, hp.z);
 
@@ -337,6 +346,14 @@ export function initForest(hero, canvas, countEl) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt;
     step(clock, dt);
     renderer.render(scene, camera);
+    // aparelho sofrendo? baixa a resolução da cena aos poucos até o movimento ficar liso
+    if (clock > 2.5) {
+      slow += dt; frames++;
+      if (frames >= 45) {
+        if (slow / frames > 0.023 && dpr > 0.8) { dpr = Math.max(0.8, dpr - 0.25); resize(); }
+        slow = 0; frames = 0;
+      }
+    }
   }
   resize();
   window.addEventListener('resize', resize);
@@ -346,10 +363,12 @@ export function initForest(hero, canvas, countEl) {
     requestAnimationFrame((now) => { last = now; loop(now); });
   }
 
+  hero.classList.add('ready');
   return {
-    setNight(on) {
+    // instant: aplica de uma vez (usado na carga da página, pra não começar de dia e escurecer)
+    setNight(on, instant = false) {
       nightT = on ? 1 : 0;
-      if (reduce) { nightK = nightT; renderOnce(); }
+      if (instant || reduce) { nightK = nightT; renderOnce(); }
     },
   };
 }

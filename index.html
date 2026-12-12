@@ -41,7 +41,7 @@
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
     </button>
-    <a class="btn go sm" href="#contato">Contar meu projeto</a>
+    <a class="btn go sm" href="#contato"><span class="full">Contar meu projeto</span><span class="short">Fazer pedido</span></a>
   </div>
 </header>
 
@@ -65,6 +65,10 @@
   </section>
   <div class="sete" aria-hidden="true"></div>
 
+  <div class="ticker" aria-label="Negócios que a gente atende">
+    <ul><li style="--c:var(--turq)">Clínicas</li><li style="--c:var(--green)">Restaurantes</li><li style="--c:var(--lime)">Oficinas</li><li style="--c:var(--yellow)">Escritórios de advocacia</li><li style="--c:var(--orange)">Academias</li><li style="--c:var(--pink)">Lojas</li><li style="--c:var(--blue)">Salões</li><li style="--c:var(--turq)">Imobiliárias</li><li style="--c:var(--green)">Escolas</li><li style="--c:var(--lime)">Distribuidoras</li><li style="--c:var(--turq)" aria-hidden="true">Clínicas</li><li style="--c:var(--green)" aria-hidden="true">Restaurantes</li><li style="--c:var(--lime)" aria-hidden="true">Oficinas</li><li style="--c:var(--yellow)" aria-hidden="true">Escritórios de advocacia</li><li style="--c:var(--orange)" aria-hidden="true">Academias</li><li style="--c:var(--pink)" aria-hidden="true">Lojas</li><li style="--c:var(--blue)" aria-hidden="true">Salões</li><li style="--c:var(--turq)" aria-hidden="true">Imobiliárias</li><li style="--c:var(--green)" aria-hidden="true">Escolas</li><li style="--c:var(--lime)" aria-hidden="true">Distribuidoras</li></ul>
+  </div>
+
   <section class="sec" id="servicos">
     <div class="wrap">
       <div class="head">
@@ -73,17 +77,9 @@
         <p class="sub">Escolha um serviço e veja ele funcionando. Dá pra contratar um só ou juntar tudo.</p>
       </div>
 
-      <div class="svc" id="svc" data-on="ia">
+      <div class="svc" id="svc" data-on="site">
         <div class="tabs" role="tablist" aria-label="Serviços">
-          <button class="tab t-ia" role="tab" id="tab-ia" aria-controls="p-ia" aria-selected="true" data-key="ia" data-title="WhatsApp · Auto Center Rota 9"
-            data-desc="Um assistente treinado no seu negócio: responde cliente, consulta seus sistemas, agenda e chama uma pessoa quando precisa. &lt;em&gt;Pouca gente oferece.&lt;/em&gt;">
-            <span class="ic" aria-hidden="true">IA</span><b>Agentes de IA</b><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-          </button>
-          <button class="tab t-soft" role="tab" id="tab-soft" aria-controls="p-soft" aria-selected="false" tabindex="-1" data-key="soft" data-title="Painel · Distribuidora Serra Azul"
-            data-desc="Sistemas web, painéis e automações desenhados pro seu processo, no lugar da planilha que já não dá conta.">
-            <span class="ic" aria-hidden="true">{ }</span><b>Software sob medida</b><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-          </button>
-          <button class="tab t-site" role="tab" id="tab-site" aria-controls="p-site" aria-selected="false" tabindex="-1" data-key="site" data-title="Editor · studioaurora.com.br"
+          <button class="tab t-site" role="tab" id="tab-site" aria-controls="p-site" aria-selected="true" data-key="site" data-title="Editor · studioaurora.com.br"
             data-desc="Páginas rápidas, bonitas no celular e feitas pra converter. O código fica no seu GitHub, não preso numa plataforma.">
             <span class="ic" aria-hidden="true">www</span><b>Sites e landing pages</b><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
@@ -91,19 +87,27 @@
             data-desc="Otimização do Perfil da Empresa no Google, o antigo Google Meu Negócio, pra você aparecer completo na busca e no Maps.">
             <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span><b>Perfil no Google</b><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
+          <button class="tab t-soft" role="tab" id="tab-soft" aria-controls="p-soft" aria-selected="false" tabindex="-1" data-key="soft" data-title="Painel · Distribuidora Serra Azul"
+            data-desc="Sistemas web, painéis e automações desenhados pro seu processo, no lugar da planilha que já não dá conta.">
+            <span class="ic" aria-hidden="true">{ }</span><b>Software sob medida</b><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <button class="tab t-ia" role="tab" id="tab-ia" aria-controls="p-ia" aria-selected="false" tabindex="-1" data-key="ia" data-title="WhatsApp · Auto Center Rota 9"
+            data-desc="Um assistente treinado no seu negócio: responde cliente, consulta seus sistemas, agenda e chama uma pessoa quando precisa. &lt;em&gt;Pouca gente oferece.&lt;/em&gt;">
+            <span class="ic" aria-hidden="true">IA</span><b>Agentes de IA</b><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
         </div>
-        <p class="svc-d" id="svc-desc">Um assistente treinado no seu negócio: responde cliente, consulta seus sistemas, agenda e chama uma pessoa quando precisa. <em>Pouca gente oferece.</em></p>
+        <p class="svc-d" id="svc-desc">Páginas rápidas, bonitas no celular e feitas pra converter. O código fica no seu GitHub, não preso numa plataforma.</p>
 
         <div class="win">
           <div class="wbar">
             <span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="wtitle" id="wtitle">WhatsApp · Auto Center Rota 9</span>
+            <span class="wtitle" id="wtitle">Editor · studioaurora.com.br</span>
             <span class="wtag">demonstração</span>
             <button id="again" type="button">↻ Ver de novo</button>
           </div>
 
           <!-- 1. agente de IA: conversa à esquerda, o que o agente fez à direita -->
-          <div class="stage" id="p-ia" role="tabpanel" aria-labelledby="tab-ia">
+          <div class="stage" id="p-ia" role="tabpanel" aria-labelledby="tab-ia" hidden>
             <div class="app ia">
               <div class="chat">
                 <div class="chat-h"><span class="av">R9</span><div><b>Auto Center Rota 9</b><small data-el="status">atendente virtual · online</small></div></div>
@@ -170,7 +174,7 @@
           </div>
 
           <!-- 3. site: o código é digitado e a página aparece ao lado -->
-          <div class="stage" id="p-site" role="tabpanel" aria-labelledby="tab-site" hidden>
+          <div class="stage" id="p-site" role="tabpanel" aria-labelledby="tab-site">
             <div class="app site">
               <div class="code" aria-hidden="true">
                 <div class="code-h"><span class="tabf on">index.html</span><span class="tabf">estilo.css</span><em class="rv" data-el="saved">salvo ✓</em></div>
@@ -287,6 +291,24 @@
     </div>
   </section>
 
+  <section class="sec" id="porque">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Por que a Saíra</p>
+        <h2>Seis combinados que valem pra todo projeto.</h2>
+        <p class="sub">Não importa o tamanho: site de uma página ou sistema inteiro, o jeito de trabalhar é o mesmo.</p>
+      </div>
+      <ul class="why">
+        <li style="--c:var(--turq)"><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span><h3>O código é seu</h3><p>O projeto fica no seu GitHub. Sem mensalidade de plataforma e sem ficar preso a ninguém.</p></li>
+        <li style="--c:var(--yellow)"><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6zM9 12h7M9 16h5"/></svg></span><h3>Preço fechado</h3><p>Escopo, prazo e valor por escrito antes de começar. O que está na proposta é o que você paga.</p></li>
+        <li style="--c:var(--pink)"><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span><h3>Você fala com quem faz</h3><p>Sem atendente no meio do caminho: quem conversa com você é quem programa.</p></li>
+        <li style="--c:var(--lime)"><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><h3>Rápido de verdade</h3><p>Páginas leves, que abrem bem no 4G e não fazem o cliente desistir esperando.</p></li>
+        <li style="--c:var(--orange)"><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><h3>Pensado pro celular</h3><p>É no telefone que a maioria dos seus clientes vai ver. Então é por ele que o projeto começa.</p></li>
+        <li style="--c:var(--green)"><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M6 6l3.5 3.5M18 6l-3.5 3.5M6 18l3.5-3.5M18 18l-3.5-3.5"/></svg></span><h3>Não some depois</h3><p>A entrega vem com um combinado de suporte. Precisou ajustar, é só chamar.</p></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="sec band-y" id="processo">
     <div class="wrap">
       <div class="head">
@@ -302,45 +324,67 @@
     </div>
   </section>
 
-  <section class="sec" id="contato">
-    <div class="wrap">
-      <div class="head">
+  <section class="sec band-b" id="contato">
+    <div class="wrap contact">
+      <div class="pitch">
         <p class="eyebrow">Contato</p>
-        <h2>Conte o que você precisa.</h2>
-        <p class="sub">Marque as opções e a mensagem fica pronta ao lado. É só copiar e mandar.</p>
+        <h2>Conte o que você precisa. A gente te chama.</h2>
+        <p class="sub">Preencha o pedido ao lado. Ele chega direto pra gente, e o retorno vem pelo canal que você escolher.</p>
+        <ol class="next">
+          <li><b>Você envia o pedido</b><span>Leva dois minutos e não precisa saber o nome técnico de nada.</span></li>
+          <li><b>A gente lê e te chama</b><span>Pra entender melhor e tirar as dúvidas.</span></li>
+          <li><b>Você recebe a proposta</b><span>Escopo, prazo e valor por escrito.</span></li>
+        </ol>
       </div>
-      <div class="contact">
-        <form class="form" id="msg-form" autocomplete="off">
+
+      <form class="card-form" id="pedido" novalidate>
+        <div class="cf-bar"><span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span><b>Novo pedido</b></div>
+        <div class="cf-body">
           <fieldset class="field">
-            <legend>O que você procura</legend>
+            <legend>O que você precisa?</legend>
             <div class="chips">
-              <label class="chip"><input type="checkbox" name="svc" id="s1" value="um agente de IA"><span>Agente de IA</span></label>
-              <label class="chip"><input type="checkbox" name="svc" id="s2" value="um software sob medida"><span>Software sob medida</span></label>
-              <label class="chip"><input type="checkbox" name="svc" id="s3" value="uma landing page ou site" checked><span>Landing page ou site</span></label>
-              <label class="chip"><input type="checkbox" name="svc" id="s4" value="otimização do perfil no Google"><span>Perfil no Google</span></label>
+              <label class="chip"><input type="checkbox" name="servico" id="sv-site" value="Site ou landing page"><span>Site ou landing page</span></label>
+              <label class="chip"><input type="checkbox" name="servico" id="sv-google" value="Perfil no Google"><span>Perfil no Google</span></label>
+              <label class="chip"><input type="checkbox" name="servico" id="sv-soft" value="Software sob medida"><span>Software sob medida</span></label>
+              <label class="chip"><input type="checkbox" name="servico" id="sv-ia" value="Agente de IA"><span>Agente de IA</span></label>
+              <label class="chip"><input type="checkbox" name="servico" id="sv-nao" value="Ainda não sei"><span>Ainda não sei</span></label>
             </div>
           </fieldset>
-          <div class="field">
-            <label for="negocio">Nome da empresa</label>
-            <input class="inp" id="negocio" name="negocio" type="text" maxlength="50" placeholder="Ex.: Auto Center Rota 9">
+          <div class="row2">
+            <div class="field"><label for="f-nome">Seu nome</label><input class="inp" id="f-nome" name="nome" type="text" maxlength="60" autocomplete="name" placeholder="Como te chamar"></div>
+            <div class="field"><label for="f-empresa">Empresa <i>(opcional)</i></label><input class="inp" id="f-empresa" name="empresa" type="text" maxlength="60" autocomplete="organization" placeholder="Nome do negócio"></div>
           </div>
-          <div class="field">
-            <label for="ideia">Em uma frase, o que você quer resolver</label>
-            <textarea class="inp" id="ideia" name="ideia" rows="3" maxlength="240" placeholder="Ex.: perco cliente porque demoro a responder no WhatsApp"></textarea>
+          <div class="row2">
+            <div class="field"><label for="f-zap">WhatsApp</label><input class="inp" id="f-zap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></div>
+            <div class="field"><label for="f-email">E-mail <i>(opcional)</i></label><input class="inp" id="f-email" name="email" type="email" maxlength="80" autocomplete="email" placeholder="voce@empresa.com.br"></div>
           </div>
-        </form>
-        <div class="out">
-          <pre id="msg-text" aria-live="polite"></pre>
-          <div class="send">
-            <button class="btn go" type="button" id="copy">Copiar mensagem</button>
-            <span>e mande pra <code>contato@seudominio.dev</code></span>
+          <div class="field"><label for="f-msg">O que você quer resolver?</label><textarea class="inp" id="f-msg" name="mensagem" rows="3" maxlength="600" placeholder="Ex.: perco cliente porque demoro a responder no WhatsApp"></textarea></div>
+          <fieldset class="field">
+            <legend>Prefere que a gente fale por</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="canal" id="cn-zap" value="WhatsApp" checked><span>WhatsApp</span></label>
+              <label class="chip"><input type="radio" name="canal" id="cn-tel" value="Ligação"><span>Ligação</span></label>
+              <label class="chip"><input type="radio" name="canal" id="cn-mail" value="E-mail"><span>E-mail</span></label>
+            </div>
+          </fieldset>
+          <input class="hp" type="text" name="site" id="f-site" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="cf-err" id="pedido-erro" role="alert" hidden></p>
+          <div class="cf-foot">
+            <button class="btn go" type="submit" id="pedido-enviar">Enviar pedido</button>
+            <small>Seus dados são usados só pra responder este pedido.</small>
           </div>
         </div>
-      </div>
+        <div class="cf-done" id="pedido-ok" tabindex="-1" hidden>
+          <span class="ck" aria-hidden="true"></span>
+          <h3>Pedido enviado.</h3>
+          <p>Recebemos as suas informações e vamos te chamar por <b id="pedido-canal">WhatsApp</b>.</p>
+          <button class="btn" type="button" id="pedido-novo">Enviar outro pedido</button>
+        </div>
+      </form>
     </div>
   </section>
 
-  <section class="sec tight" id="duvidas">
+  <section class="sec" id="duvidas">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">Dúvidas</p>
@@ -364,6 +408,12 @@
   </section>
 </main>
 
+<section class="cta-end">
+  <div class="wrap">
+    <h2>Tem uma ideia parada? Vamos tirar do papel.</h2>
+    <a class="btn dark" href="#contato">Fazer meu pedido</a>
+  </div>
+</section>
 <div class="sete" aria-hidden="true"></div>
 <footer>
   <div class="wrap">
